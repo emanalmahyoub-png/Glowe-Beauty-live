@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Bag - Glowé</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+<style>
+/* GLOWÉ - LUXURY CHECKOUT */
+
+#checkoutDialog {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: min(460px, calc(100% - 30px)) !important;
+    max-height: 90vh !important;
+    padding: 0 !important;
+    border: 1px solid #e5d5bd !important;
+    border-radius: 20px !important;
+    background: #fffdf9 !important;
+    color: #49392e !important;
+    overflow-y: auto !important;
+    box-shadow: 0 20px 70px rgba(0,0,0,.2) !important;
+}
+
+#checkoutDialog[open] {
+    display: block !important;
+}
+
+#checkoutDialog::backdrop {
+    background: rgba(35,29,24,.68) !important;
+    backdrop-filter: blur(5px);
+}
+
+#checkoutDialog .checkout-modal {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 42px 32px !important;
+    background: #fffdf9 !important;
+    border-radius: 20px !important;
+    box-sizing: border-box !important;
+}
+
+#checkoutDialog .checkout-eyebrow {
+    color: #ad8958 !important;
+    letter-spacing: 5px !important;
+    text-align: center !important;
+    font-size: 11px !important;
+}
+
+#checkoutDialog h2 {
+    color: #49392e !important;
+    font-family: Georgia, serif !important;
+    font-size: 27px !important;
+    font-weight: 400 !important;
+    text-align: center !important;
+}
+
+#checkoutDialog .checkout-subtitle {
+    color: #998c7d !important;
+    text-align: center !important;
+    line-height: 1.8 !important;
+    font-size: 13px !important;
+}
+
+#checkoutDialog label {
+    display: block !important;
+    margin: 17px 0 8px !important;
+    color: #705a46 !important;
+    font-size: 13px !important;
+}
+
+#checkoutDialog input,
+#checkoutDialog textarea {
+    display: block !important;
+    width: 100% !important;
+    padding: 14px !important;
+    background: #faf7f1 !important;
+    border: 1px solid #e8dfd2 !important;
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+    font-family: inherit !important;
+    outline: none !important;
+}
+
+#checkoutDialog #placeOrderBtn {
+    width: 100% !important;
+    padding: 16px !important;
+    margin-top: 24px !important;
+    border: none !important;
+    border-radius: 9px !important;
+    background: #a9875d !important;
+    color: white !important;
+    cursor: pointer !important;
+    letter-spacing: 1px !important;
+}
+
+#checkoutDialog .checkout-close {
+    position: absolute !important;
+    top: 12px !important;
+    right: 17px !important;
+    background: none !important;
+    border: none !important;
+    color: #9c866c !important;
+    font-size: 27px !important;
+    cursor: pointer !important;
+}
+/* SUCCESS MODAL FIX */
+
+#successModal {
+    display: none;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+    background: rgba(25, 20, 16, 0.75) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+}
+
+#successModal.show {
+    display: flex !important;
+}
+
+#successModal .success-modal {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 430px !important;
+    padding: 45px 30px !important;
+    background: #fffdf9 !important;
+    color: #49392e !important;
+    border: 1px solid #e5d5bd !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 70px rgba(0,0,0,0.35) !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    opacity: 1 !important;
+}
+
+#successModal h2,
+#successModal p,
+#successModal strong {
+    color: #49392e !important;
+}
+
+#successModal .success-icon {
+    margin: 0 auto 20px !important;
+}
+
+#closeSuccessModal {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: #8b745b;
+    font-size: 28px;
+    cursor: pointer;
+}
+/* GLOWÉ - SUCCESS BUTTON */
+
+.success-button {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #49392e;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.success-button:hover {
+    background: #a9875d;
+    color: #ffffff;
+}
+</style>
+
+
+</head>
+
+<body>
+
+    <!-- ==============================
+         NAVBAR
+         ============================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            Glowé
+        </div>
+
+        <nav>
+    <a href="index.php">Home</a>
+
+    <a href="shop.php">Shop</a>
+
+    <a href="skincare.php">Skincare</a>
+
+    <a href="makeup.php">Makeup</a>
+
+    <a href="quiz.php">Skin Quiz</a>
+
+    <a href="haircare.php">Hair care</a>
+
+    <a href="cart.html">My Bag 🛍</a>
+</nav>
+        <div class="cart">
+            🛍
+        </div>
+
+    </header>
+
+
+    <!-- ==============================
+         CART PAGE
+         ============================== -->
+
+    <main class="cart-page">
+
+        <div class="section-title">
+
+            <p>YOUR BEAUTY PICKS</p>
+
+            <h1>Shopping Bag 🛍</h1>
+
+        </div>
+
+
+        <!-- ==============================
+             CART CONTENT
+             ============================== -->
+
+        <div class="cart-layout">
+
+
+            <!-- PRODUCTS -->
+
+            <section class="cart-products">
+
+                <div id="cart-items">
+
+                    <!--
+                    cart.js will automatically
+                    insert the products here.
+                    -->
+
+                </div>
+
+            </section>
+
+
+            <!-- ==============================
+                 ORDER SUMMARY
+                 ============================== -->
+
+            <aside class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+
+                <div class="summary-line">
+
+                    <span>Subtotal</span>
+
+                    <strong id="cart-total">
+                        $0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-line">
+
+                    <span>Shipping</span>
+
+                    <span class="free-shipping">
+                        FREE
+                    </span>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="summary-total">
+
+                    <span>Total</span>
+
+                    <strong id="cart-total-copy">
+                        $0.00
+                    </strong>
+
+                </div>
+<button
+    class="checkout-button"
+    type="button"
+    onclick="openCheckout()"
+>
+    Checkout
+</button>
+
+                <a
+                    href="shop.html"
+                    class="continue-shopping"
+                >
+                    ← Continue Shopping
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+<!-- CHECKOUT MODAL -->
+
+<!-- CHECKOUT MODAL -->
+<dialog id="checkoutDialog">
+
+    <div class="checkout-modal">
+
+        <button
+            class="checkout-close"
+            type="button"
+            onclick="closeCheckout()"
+        >×</button>
+
+        <p class="checkout-eyebrow">GLOWÉ BEAUTY</p>
+
+        <h2>Complete Your Order</h2>
+
+        <p class="checkout-subtitle">
+            Please enter your details to complete your purchase.
+        </p>
+
+        <form id="checkoutForm">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Enter your phone number"
+                required
+            >
+
+            <label>Delivery Address</label>
+            <textarea
+                id="customerAddress"
+                placeholder="Enter your full address"
+                required
+            ></textarea>
+<label>Payment Method</label>
+
+<select id="paymentMethod" required>
+
+    <option value="Cash on Delivery">
+        Cash on Delivery
+    </option>
+
+    <option value="Bank Transfer">
+        Bank Transfer
+    </option>
+
+    <option value="Mobile Wallet">
+        Mobile Wallet
+    </option>
+
+    <option value="Card Payment" disabled>
+        Visa / Mastercard - Coming Soon
+    </option>
+
+</select>
+            <p id="checkoutError"></p>
+
+            <button type="submit" id="placeOrderBtn">
+                Place My Order
+            </button>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+<!-- SUCCESS MODAL -->
+<div class="checkout-overlay" id="successModal">
+
+    <div class="checkout-modal success-modal">
+        <button
+    type="button"
+    id="closeSuccessModal"
+    aria-label="Close"
+>×</button>
+
+        <div class="success-icon">✓</div>
+
+        <p class="checkout-eyebrow">GLOWÉ BEAUTY</p>
+<h2>Order Confirmed!</h2>
+
+<p class="checkout-subtitle">
+    Thank you for shopping with us.
+    Your order has been placed successfully.
+</p>
+
+<p style="text-align:center; color:#a9875d; margin-top:20px;">
+    Order Number:
+    <strong id="successOrderNumber"></strong>
+</p>
+
+<p style="text-align:center; color:#56865a; font-weight:bold;">
+    تم إتمام طلبك بنجاح
+</p>
+<a href="shop.php" class="success-button">
+    Discover More Beauty
+</a>
+
+    </div>
+</div>
+
+    <!-- ==============================
+         JAVASCRIPT
+         ============================== -->
+
+    <script
+    src="js/cart.js"></script>
+    
+    <script src="js/search.js"></script>
+     <script src="js/script.js"></script>
+    
+    <!-- ==============================
+         تحديث السعر الثاني
+         ============================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const total =
+                    document.getElementById("cart-total");
+
+                const totalCopy =
+                    document.getElementById(
+                        "cart-total-copy"
+                    );
+
+
+                function syncTotal() {
+
+                    if (
+                        total &&
+                        totalCopy
+                    ) {
+
+                        totalCopy.textContent =
+                            total.textContent;
+
+                    }
+
+                }
+
+
+                syncTotal();
+
+
+                const observer =
+                    new MutationObserver(
+                        syncTotal
+                    );
+
+
+                if (total) {observer.observe(
+                        total,
+                        {
+                            childList: true,
+                            characterData: true,
+                            subtree: true
+                        }
+                    );
+
+                }
+
+            }
+
+        );
+
+    </script>
+<script>
+
+function openCheckout() {
+    document.getElementById("checkoutDialog").showModal();
+}
+
+function closeCheckout() {
+    document.getElementById("checkoutDialog").close();
+}
+document.getElementById("checkoutForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const cart = JSON.parse(localStorage.getItem("glow_cart")) || [];
+
+    if (cart.length === 0) {
+        document.getElementById("checkoutError").textContent =
+            "Your shopping bag is empty.";
+        return;
+    }
+
+    const customer_name =
+        document.getElementById("customerName").value.trim();
+
+    const phone =
+        document.getElementById("customerPhone").value.trim();
+
+    const address =
+        document.getElementById("customerAddress").value.trim();
+
+        const payment_method =
+    document.getElementById("paymentMethod").value;
+
+    const button = document.getElementById("placeOrderBtn");
+    const error = document.getElementById("checkoutError");
+
+    button.disabled = true;
+    button.textContent = "Processing Your Order...";
+    error.textContent = "";
+
+    try {
+
+        const response = await fetch("checkout.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+    customer_name,
+    phone,
+    address,
+    payment_method,
+    cart
+})
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to place your order.");
+        }
+// حفظ رقم الطلب وعرضه
+document.getElementById("successOrderNumber").textContent =
+    "#" + result.order_id;
+
+// تفريغ السلة بعد نجاح الطلب
+localStorage.removeItem("glow_cart");
+
+closeCheckout();
+
+if (typeof displayCart === "function") {
+    displayCart();
+}
+
+// إظهار رسالة النجاح
+const successModal = document.getElementById("successModal");
+
+successModal.style.setProperty("display", "flex", "important");
+successModal.style.setProperty("position", "fixed", "important");
+successModal.style.setProperty("inset", "0", "important");
+successModal.style.setProperty("z-index", "999999", "important");
+successModal.style.setProperty("background", "rgba(35,29,24,0.75)", "important");
+successModal.style.setProperty("align-items", "center", "important");
+successModal.style.setProperty("justify-content", "center", "important");
+
+this.reset();
+
+    } catch (err) {
+
+        error.textContent = err.message ||
+            "Something went wrong. Please try again.";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Place My Order";
+
+    }
+
+});
+document.getElementById("closeSuccessModal").addEventListener("click", function() {
+    const modal = document.getElementById("successModal");
+
+    modal.classList.remove("show");
+    modal.style.display = "none";
+});
+</script>
+
+</body>
+
+</html>
